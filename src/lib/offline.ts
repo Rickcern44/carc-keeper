@@ -12,7 +12,6 @@ const OFFLINE_VIEWABLE = [
 	/^\/home$/,
 	/^\/history$/,
 	/^\/players$/,
-	/^\/players\/[^/]+$/,
 	/^\/game\/[^/]+$/,
 ];
 

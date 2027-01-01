@@ -36,6 +36,12 @@ test("the right password redirects to home", async ({ page }) => {
 	await expect(page).toHaveURL("/home");
 });
 
+test("signed-in users get a 404 for player detail URLs", async ({ page }) => {
+	await login(page);
+	const response = await page.goto("/players/ada");
+	expect(response?.status()).toBe(404);
+});
+
 test.describe("environment look", () => {
 	test("the default (production) look has no banner, the original title and manifest", async ({
 		page,
