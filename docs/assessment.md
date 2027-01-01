@@ -15,6 +15,7 @@ This is a source review snapshot, not a verified runtime or security audit. Sugg
 
 ## Decisions recorded
 
+- **Player statistics** appear on the players list. The unfinished player detail page was removed in #57.
 - **Removing a player archives them** (`players.archived_at`), so game history stays intact. Re-adding the same name restores the same player.
 - **Players per game: 2 to 6**, one meeple color each, no color used twice.
 - **One active game at a time**, enforced by the service and a partial unique index.
@@ -29,7 +30,7 @@ This is a source review snapshot, not a verified runtime or security audit. Sugg
 ## What exists
 
 - SvelteKit 3 / Svelte 5 app. `src/hooks.server.ts` verifies the session cookie and redirects every route except `/` (the login screen) when there is no valid session. Server hooks, loads, and actions are bundled into the SvelteKit app, not a separate API.
-- `/players` lists and creates players (duplicate and empty names are rejected) and `/players/[slug]` shows one, using the Postgres-backed `src/lib/services/playerService.ts` (Drizzle). Unit tests cover the service logic against an in-memory repository and session signing; the Drizzle repository itself is untested.
+- `/players` lists and creates players (duplicate and empty names are rejected) using the Postgres-backed `src/lib/services/playerService.ts` (Drizzle). Unit tests cover the service logic against an in-memory repository and session signing; the Drizzle repository itself is untested.
 - `/newgame` loads players and presents player/color selection. Its Start Game button has no handler, and `src/lib/services/newGameService.ts` is empty. There is no complete scoring or game-history flow apparent in the repository.
 - Playwright tests check the login screen and the unauthenticated redirect (`tests/test.ts`). `src/index.test.ts` is still an arithmetic placeholder.
 - Any player data previously stored in the remote Supabase project is not used by the app and was not migrated or deleted.

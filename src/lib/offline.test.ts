@@ -28,11 +28,10 @@ describe("isOfflineViewable", () => {
 		"/home",
 		"/history",
 		"/players",
-		"/players/ada",
 		"/game/3f2c1a",
 		"/home/__data.json",
 		"/game/3f2c1a/__data.json",
-		"/players/ada/__data.json",
+		"/players/__data.json",
 	])("allows %s", (path) => {
 		expect(isOfflineViewable(path)).toBe(true);
 	});
@@ -44,6 +43,8 @@ describe("isOfflineViewable", () => {
 		"/settings",
 		"/test",
 		"/game",
+		"/players/ada",
+		"/players/ada/__data.json",
 		"/players/ada/extra",
 		"/_app/immutable/entry/app.js",
 		"/manifest.webmanifest",
